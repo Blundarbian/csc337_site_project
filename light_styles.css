@@ -1,0 +1,39 @@
+* {
+    margin: 0;    
+}
+
+body {
+    color: black;
+    background-color: white;
+}
+
+/* Header stuff */
+.header {
+    background-color: lightcoral;
+}
+.header a {
+    color: maroon;
+    text-decoration: none;
+}
+.header a:hover {
+    background-color: lightblue;
+}
+#dropDownHead {
+    visibility: collapse;
+}
+
+/* header Links */
+.headLinksContainer {
+    display: flex;
+    justify-content: space-evenly;
+}
+.headLinksContainer a {
+    border: black 1px solid;
+    text-align: center;
+    width: 20%;
+}
+
+
+.news {
+    
+}

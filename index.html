@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to our message board</title>
+    <link rel="stylesheet" href="light_styles.css">
+    <link rel="icon" href="favicon.png">
+    <script type="text/javascript" src="behavior.js"></script>
+</head>
+
+<body onload="loadProfile(), loadNewsList(), loadColors()">
+    <div class="header">
+        <h1>Weclome to our message board</h1>
+        <h2>For our final project we decided to create a message board about cars</h2>
+        <p>This fourm was made by our group</p>
+        <br>
+        
+        <div class="headLinksContainer">
+            <a href="index.html">Home</a>
+            <a href="#" onclick="searchForm()">Search</a>
+            <a href="login.html">Login</a>
+            <a href="#" onclick="toggleColors()">Toggle Colors</a>
+            <a href="about.html">About</a>
+        </div>
+    </div>
+
+    <div class="profile">
+
+    </div>
+
+    <div class="news">
+        <dl id="newsList">
+        </dl>
+    </div>
+
+
+</body>
+
+</html>
