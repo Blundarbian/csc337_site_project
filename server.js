@@ -292,5 +292,5 @@ async function start() {
         console.log('Server running at http://localhost:3000');
     });
 }
-p
+
 start();
