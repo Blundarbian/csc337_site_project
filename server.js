@@ -131,7 +131,8 @@ app.post('/api/register', async (req, res) => {
     await sessions.insertOne({
         _id: token,
         userId: result.insertedId.toString(),
-        expiresAt: new Date(Date.now() + 24 * 60 * 60 * 1000)
+        expiresAt: new Date(Date.now()+24*60*60*1000)
+	// 24 hr expire
     });
 
     res.json({
