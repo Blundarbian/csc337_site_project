@@ -1,6 +1,30 @@
-npm install
-npm start
-goto: http://localhost:3000.
+  ____                                  _
+ / ___|__ _ _ __ _ __   ___  _   _ _ __(_)_   _ _ __ ___
+| |   / _` | '__| '_ \ / _ \| | | | '__| | | | | '_ ` _ \
+| |__| (_| | |  | |_) | (_) | |_| | |  | | |_| | | | | | |
+ \____\__,_|_|  | .__/ \___/ \__,_|_|  |_|\__,_|_| |_| |_|
+                |_|
+		                __
+		 __ __ _ _ _   / _|___ _  _ _ _ _ __
+		/ _/ _` | '_| |  _/ _ \ || | '_| '  \
+		\__\__,_|_|   |_| \___/\_,_|_| |_|_|_|
+			      by John Miller,
+			      	 Evan McKenzie,
+				 Alek Rojas
+
+Carpourium Car Fourm
+
+This project is a message board	dedicated to everything about cars.
+Users can post text responses in various fourms of their choosing.
+Admins are capable of deleting entire fourms, posts, and other users.
+To become and admin one must sign-up while entering a proper ADMIN_CODE
+which can be found on line 8 of server.js
+
+1. npm install
+
+2. npm start
+
+The application will run at http://localhost:3000.
 
 users:	stores user account information
 forums:	stores forum categories, format and forum options.
