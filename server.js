@@ -52,17 +52,17 @@ app.use(async (req, res, next) => {
             }
         }
 
-        next();
+        next(); 
     } catch (error) {
         next(error);
     }
 });
 
+
 function loginRequired(req, res, next) {
     if (!req.userId) {
         return res.status(401).json({ error: 'Please log in first.' });
     }
-
     next();
 }
 
