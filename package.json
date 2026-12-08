@@ -1,7 +1,7 @@
 {
-  "name": "car-message-board",
+  "name": "carpourium-car-fourm",
   "version": "1.0.0",
-  "description": "Car message board final",
+  "description": "Message board to talk about everything cars.",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
