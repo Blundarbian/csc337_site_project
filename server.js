@@ -16,6 +16,27 @@ let forums;
 let posts;
 let sessions;
 
+function generateSalt() {
+    return crypto.randomBytes(16).toString('hex');
+}
+
+function hashPassword(password, salt) {
+    return new Promise((resolve, reject) => {
+        crypto.scrypt(password, salt, 64, (error, hash) => {
+            if (error) {
+                reject(error);
+            } else {
+                resolve(hash.toString('hex'));
+            }
+        });
+    });
+}
+
+async function verifyPassword(password, salt, passwordHash) {
+    const hash = await hashPassword(password, salt);
+    return hash === passwordHash;
+}
+
 app.use(async (req, res, next) => {
     try {
         const token = req.headers.authorization;
@@ -92,11 +113,14 @@ app.post('/api/register', async (req, res) => {
     }
 
     const role = adminCode === ADMIN_CODE ? 'admin' : 'user';
+    const salt = generateSalt();
+    const passwordHash = await hashPassword(password, salt);
 
     const user = {
         username: username,
         email: email,
-        password: password,
+        passwordHash: passwordHash,
+        salt: salt,
         role: role,
         createdAt: new Date()
     };
@@ -122,12 +146,41 @@ app.post('/api/login', async (req, res) => {
     const email = req.body.email;
     const password = req.body.password;
 
-    const user = await users.findOne({
-        email: email,
-        password: password
-    });
+    const user = await users.findOne({ email: email });
 
     if (!user) {
+        return res.status(401).json({ error: 'Email or password is incorrect.' });
+    }
+
+    let passwordMatches = false;
+
+    if (user.passwordHash && user.salt) {
+        passwordMatches = await verifyPassword(
+            password,
+            user.salt,
+            user.passwordHash
+        );
+    } else if (user.password === password) {
+        const salt = generateSalt();
+        const passwordHash = await hashPassword(password, salt);
+
+        await users.updateOne(
+            { _id: user._id },
+            {
+                $set: {
+                    passwordHash: passwordHash,
+                    salt: salt
+                },
+                $unset: {
+                    password: ''
+                }
+            }
+        );
+
+        passwordMatches = true;
+    }
+
+    if (!passwordMatches) {
         return res.status(401).json({ error: 'Email or password is incorrect.' });
     }
 
@@ -136,7 +189,7 @@ app.post('/api/login', async (req, res) => {
     await sessions.insertOne({
         _id: token,
         userId: user._id.toString(),
-        expiresAt: new Date(Date.now() + 24 * 60 * 60 * 1000)
+        expiresAt: new Date(Date.now()+24*60*60*1000)
     });
 
     res.json({
@@ -165,7 +218,13 @@ app.get('/api/me', async (req, res) => {
 
     const user = await users.findOne(
         { _id: new ObjectId(req.userId) },
-        { projection: { password: 0 } }
+        {
+            projection: {
+                password: 0,
+                passwordHash: 0,
+                salt: 0
+            }
+        }
     );
 
     res.json({ user: user });
@@ -281,7 +340,7 @@ async function start() {
 
     if (await forums.countDocuments() === 0) {
         await forums.insertMany([
-            { name: 'Evans Cars', description: 'Evan.' },
+            { name: 'Sports Cars', description: 'Talk about sports cars.' },
             { name: 'Classic Cars', description: 'Talk about classic cars.' },
             { name: 'Car Maintenance', description: 'Ask car repair questions.' },
             { name: 'Electric Cars', description: 'Talk about electric vehicles.' }
