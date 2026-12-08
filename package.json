@@ -1,0 +1,13 @@
+{
+  "name": "car-message-board",
+  "version": "1.0.0",
+  "description": "Car message board final",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "mongodb": "^6.12.0"
+  }
+}

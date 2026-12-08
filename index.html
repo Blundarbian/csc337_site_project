@@ -6,36 +6,70 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Welcome to our message board</title>
     <link rel="stylesheet" href="styles.css">
-    <link rel="icon" href="favicon.png">
-    <script type="text/javascript" src="behavior.js"></script>
+    <link rel="icon" type="image/png" href="images/check engine light FAV.png">
+    <!-- kept getting errors out the ass without load defer-->
+    <script src="behavior.js" defer></script>
 </head>
 
-<body onload="loadProfile(), loadNewsList(), loadColors()">
+<body onload="loadProfile(); loadNewsList(); loadColors()">
     <div class="header">
-        <h1>Weclome to our message board</h1>
+        <h1>Welcome to our message board</h1>
         <h2>For our final project we decided to create a message board about cars</h2>
-        <p>This fourm was made by our group</p>
+        <p>This forum was made by our group</p>
         <br>
-        
+
         <div class="headLinksContainer">
             <a href="index.html">Home</a>
             <a href="#" onclick="searchForm()">Search</a>
-            <a href="login.html">Login</a>
+            <a href="login.html" id="loginLink">Login</a>
+            <a href="#" id="logoutLink" hidden>Logout</a>
             <a href="#" onclick="toggleColors()">Toggle Colors</a>
-            <a href="about.html">About</a>
         </div>
     </div>
 
-    <div class="profile">
+    <div class="profile" id="profile"></div>
 
+    <h2>Forums</h2>
+
+    <div id="forumList"></div>
+
+    <div id="selectedForum" hidden>
+        <button type="button" onclick="showAllForums()">Back to Forums</button>
+
+        <div class="forumHeader">
+            <h2 id="selectedForumName"></h2>
+            <p id="selectedForumDescription"></p>
+        </div>
+
+        <h3><i>Forum Posts</i></h3>
+        <div id="forumPosts"></div>
+    </div>
+
+    <div id="forumArea" hidden>
+        <h3>Create a forum</h3>
+        <form id="forumForm">
+            <input name="name" placeholder="Forum name" required>
+            <input name="description" placeholder="Forum description" required>
+            <button type="submit">Create Forum</button>
+        </form>
+    </div>
+
+    <div id="postArea" hidden>
+        <h2>Create a post</h2>
+        <form id="postForm">
+            <input name="title" placeholder="Post title" required>
+            <select name="forumId" id="postForum"></select>
+            <br>
+            <textarea name="message" placeholder="Write your message" required></textarea>
+            <button type="submit">Post</button>
+        </form>
     </div>
 
     <div class="news">
-        <dl id="newsList">
-        </dl>
+        <h2>Recent Posts</h2>
+        <input id="search" placeholder="Search">
+        <div id="newsList"></div>
     </div>
-
-
 </body>
 
 </html>

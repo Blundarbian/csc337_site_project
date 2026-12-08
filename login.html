@@ -2,7 +2,8 @@
 <html>
 <head>
     <title>Login Page</title>
-
+    <script src="behavior.js"></script>
+    <link rel="icon" type="image/png" href="images/check engine light FAV.png">
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -75,6 +76,11 @@
             margin-top: 20px;
             font-size: 14px;
         }
+
+        .home {
+            margin-top: 15px;
+            font-size: 14px;
+        }
     </style>
 </head>
 
@@ -84,25 +90,21 @@
 
         <h2>Login</h2>
 
-        <form>
-            <input type="email" placeholder="Email Address" required>
-
-            <input type="password" placeholder="Password" required>
-
-            <div class="options">
-                <label>
-                    <input type="checkbox"> Remember Me
-                </label>
-
-                <a href="#">Forgot Password?</a>
-            </div>
+        <form id="loginForm">
+            <input type="email" name="email" placeholder="Email Address" required>
+            <input type="password" name="password" placeholder="Password" required>
 
             <button type="submit">Login</button>
+            <p id="message"></p>
         </form>
 
         <div class="signup">
             Don't have an account?
-            <a href="#">Sign Up</a>
+            <a href="signup.html">Sign Up</a>
+        </div>
+
+        <div class="home">
+            <a href="index.html">Home</a>
         </div>
 
     </div>

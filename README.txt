@@ -1,6 +1,8 @@
-I just made this yesterday. This just a simple start for a home page.
-Feel free to change anything you see fit, or perhaps add login or more
-functionality.
-		- Evan
+npm install
+npm start
+goto: http://localhost:3000.
 
-branch test
+users:	stores accounts
+forums:	stores forum categories
+posts:	stores messages. Each post references a user and a forum
+sessions: stores login token (login saved to localStorage, sent to server with req)

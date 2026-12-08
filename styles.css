@@ -1,39 +1,286 @@
 * {
-    margin: 0;    
+    margin: 0;
+    box-sizing: border-box;
 }
 
 body {
     color: black;
-    background-color: white;
+    background-color: lightgray;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 14px;
 }
 
-/* Header stuff */
+/* Header */
+
 .header {
     background-color: lightcoral;
+    border: 2px solid maroon;
+    padding: 12px;
 }
+
+.header h1 {
+    font-size: 26px;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.header > h2 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.header p {
+    margin-bottom: 8px;
+}
+
 .header a {
     color: maroon;
     text-decoration: none;
 }
+
 .header a:hover {
-    background-color: lightblue;
-}
-#dropDownHead {
-    visibility: collapse;
+    color: white;
+    background-color: maroon;
 }
 
-/* header Links */
+/* Header Links */
+
 .headLinksContainer {
     display: flex;
-    justify-content: space-evenly;
-}
-.headLinksContainer a {
-    border: black 1px solid;
-    text-align: center;
-    width: 20%;
+    gap: 0;
+    border: 1px solid black;
+    background-color: whitesmoke;
 }
 
+.headLinksContainer a {
+    border-right: 1px solid black;
+    text-align: center;
+    flex: 1;
+    padding: 9px 5px;
+    font-weight: bold;
+}
+
+.headLinksContainer a:last-child {
+    border-right: none;
+}
+
+/* Main Content */
+
+.profile,
+#forumList,
+#forumArea,
+#postArea,
+.news {
+    margin: 12px;
+    padding: 12px;
+    background-color: white;
+    border: 1px solid dimgray;
+}
+
+/* Section Headings */
+
+body > h2 {
+    margin: 12px;
+    padding: 8px;
+    background-color: dimgray;
+    color: white;
+    border: 1px solid black;
+}
+
+.news h2 {
+    background-color: dimgray;
+    color: white;
+    padding: 8px;
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+
+/* Forms */
+
+input,
+select,
+textarea {
+    padding: 7px;
+    border: 1px solid dimgray;
+    border-radius: 0;
+    margin: 4px;
+    font-family: "Times New Roman", Times, serif;
+}
+
+#selectedForum h3 {
+    padding: 12px;
+    margin: 12px;
+}
+
+#forumPosts {
+    padding: 12px;
+    margin: 12px;
+}
+
+#selectedForum button {
+    margin: 12px;
+    padding: 10px 16px;
+}
+
+#forumPosts > div {
+    padding: 12px;
+    margin: 8px 0;
+}
+
+button {
+    padding: 7px 12px;
+    border: 1px solid black;
+    border-radius: 0;
+    background-color: lightgray;
+    color: black;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: silver;
+}
+
+/* Forum and Post Blocks */
+
+#forumList > div,
+#newsList > div {
+    padding: 10px;
+    margin: 6px 0;
+    border: 1px solid darkgray;
+    background-color: whitesmoke;
+}
+
+#forumList button {
+    margin: 5px;
+}
+
+.forumHeader {
+    margin: 12px;
+    padding: 20px;
+    background-color: white;
+    border: 2px solid dimgray;
+}
+
+.forumHeader h2 {
+    margin-bottom: 10px;
+    padding: 10px;
+    background-color: dimgray;
+    color: white;
+}
+
+.forumHeader p {
+    padding: 10px;
+    color: black;
+}
+
+/* News Section */
 
 .news {
-    
+    background-color: white;
+    border: 1px solid dimgray;
+}
+
+/* Dark Mode */
+
+body.dark-mode {
+    color: white;
+    background-color: black;
+}
+
+body.dark-mode .header {
+    background-color: darkred;
+    border-color: lightcoral;
+}
+
+body.dark-mode .header a {
+    color: pink;
+}
+
+body.dark-mode .header a:hover {
+    color: black;
+    background-color: pink;
+}
+
+body.dark-mode .headLinksContainer {
+    background-color: darkslategray;
+    border-color: darkgray;
+}
+
+body.dark-mode .headLinksContainer a {
+    border-color: dimgray;
+}
+
+body.dark-mode .profile,
+body.dark-mode #forumList,
+body.dark-mode #forumArea,
+body.dark-mode #postArea,
+body.dark-mode .news,
+body.dark-mode .forumHeader {
+    color: white;
+    background-color: darkslategray;
+    border-color: gray;
+}
+
+body.dark-mode > h2,
+body.dark-mode .news h2,
+body.dark-mode .forumHeader h2 {
+    color: white;
+    background-color: black;
+}
+
+body.dark-mode #forumList > div,
+body.dark-mode #newsList > div,
+body.dark-mode #forumPosts > div {
+    color: white;
+    background-color: dimgray;
+    border-color: gray;
+}
+
+body.dark-mode .forumHeader p {
+    color: white;
+}
+
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea {
+    color: white;
+    background-color: dimgray;
+    border-color: gray;
+}
+
+body.dark-mode button {
+    color: white;
+    background-color: dimgray;
+    border-color: darkgray;
+}
+
+body.dark-mode button:hover {
+    background-color: gray;
+}
+
+/* Admin Post Deletion */
+
+#forumPosts button,
+#newsList button {
+    margin: 8px 4px;
+    padding: 7px 12px;
+    background-color: lightcoral;
+    border: 1px solid maroon;
+}
+
+#forumPosts button:hover,
+#newsList button:hover {
+    background-color: salmon;
+}
+
+body.dark-mode #forumPosts button,
+body.dark-mode #newsList button {
+    color: white;
+    background-color: darkred;
+    border-color: lightcoral;
+}
+
+body.dark-mode #forumPosts button:hover,
+body.dark-mode #newsList button:hover {
+    background-color: firebrick;
 }
